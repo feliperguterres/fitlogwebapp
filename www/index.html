@@ -212,18 +212,35 @@
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>Comprehensive Health & Fitness Assessment</h1>
-            <p>Complete anthropometric, metabolic, and cardiovascular evaluation with personalized prescriptions and history tracking</p>
+        <header style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px; background: white; border-radius: var(--border-radius); box-shadow: var(--shadow); margin-bottom: 20px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 180px; max-width: 250px; text-align: center;">
+                <a href="assets/medidas.png" target="_blank" title="Clique para ampliar Guia de Medidas">
+                    <img src="assets/medidas.png" alt="Guia de Medidas" style="max-width: 100%; height: auto; max-height: 200px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.12); border: 2px solid #007aff;">
+                </a>
+                <div style="font-size: 13px; font-weight: bold; color: #007aff; margin-top: 5px;">📏 Guia de Medidas</div>
+            </div>
+
+            <div style="flex: 2; min-width: 280px; text-align: center;">
+                <h1 style="color: var(--primary-color); margin-bottom: 10px; font-size: 26px;">Comprehensive Health & Fitness Assessment</h1>
+                <p style="color: var(--dark-gray); font-size: 14px; line-height: 1.4;">Complete anthropometric, metabolic, and cardiovascular evaluation with personalized prescriptions and history tracking</p>
+            </div>
+
+            <div style="flex: 1; min-width: 180px; max-width: 250px; text-align: center;">
+                <a href="assets/dobras.png" target="_blank" title="Clique para ampliar Guia de Dobras">
+                    <img src="assets/dobras.png" alt="Guia de Dobras Cutâneas" style="max-width: 100%; height: auto; max-height: 200px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.12); border: 2px solid #007aff;">
+                </a>
+                <div style="font-size: 13px; font-weight: bold; color: #007aff; margin-top: 5px;">📐 Guia de Dobras Cutâneas</div>
+            </div>
         </header>
 
         <div class="tabs">
-            <div class="tab active" data-tab="composition">Body Composition</div>
-            <div class="tab" data-tab="health">Health Metrics</div>
-            <div class="tab" data-tab="fitness">Fitness Assessment</div>
-            <div class="tab" data-tab="summary">Comprehensive Summary</div>
-            <div class="tab" data-tab="prescription">Exercise Prescription</div>
-            <div class="tab" data-tab="history">History & Progress</div>
+            <div class="tab active" data-tab="composition">Composição Corporal</div>
+            <div class="tab" data-tab="health">Métricas de Saúde</div>
+            <div class="tab" data-tab="fitness">Avaliação Física</div>
+            <div class="tab" data-tab="summary">Resumo Completo</div>
+            <div class="tab" data-tab="prescription">Prescrição de Exercícios</div>
+            <div class="tab" data-tab="history">Histórico & Progresso</div>
+            <div class="tab" data-tab="patients">👤 Pacientes / Avaliados</div>
         </div>
 
         <!-- Tab 1: Body Composition -->
@@ -241,6 +258,19 @@
                     </div>
                 </div>
                 <div class="card-content">
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 2;">
+                            <label class="form-label">🔍 Selecionar Paciente / Avaliado Cadastrado</label>
+                            <select id="patientSelect" class="form-input" onchange="HealthController.onPatientSelectChange(this.value)">
+                                <option value="">-- Selecione um Paciente Cadastrado --</option>
+                                <option value="__NEW__">➕ Cadastrar Novo Paciente...</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="flex: 2;">
+                            <label class="form-label">Nome do Avaliado (Exibição/Edição)</label>
+                            <input type="text" id="personName" class="form-input" placeholder="Ex: João Silva" data-validate="true">
+                        </div>
+                    </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label class="form-label">Height (cm)</label>
@@ -265,16 +295,72 @@
                         </div>
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">Waist Circumference (cm)</label>
-                            <input type="number" id="waistCm" class="form-input" placeholder="E.g.: 80" min="50" max="200" data-validate="true">
-                            <div class="error">Measured at navel level</div>
+                    <div class="card" style="border: 2px solid var(--primary-color); margin-top: 15px;">
+                        <div class="card-header" style="background: #007aff; color: white;">
+                            <span>📏 Circunferências / Medidas (cm) e Guia Ilustrativo</span>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Hip Circumference (cm)</label>
-                            <input type="number" id="hipCm" class="form-input" placeholder="E.g.: 95" min="50" max="200" data-validate="true">
-                            <div class="error">Measured at widest point</div>
+                        <div class="card-content">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; align-items: start;">
+                                <!-- Left Column: Measurement Inputs -->
+                                <div>
+                                    <h4 style="margin-bottom: 12px; color: var(--primary-color); border-bottom: 2px solid #007aff; padding-bottom: 5px;">✍️ Anotação de Medidas</h4>
+                                    <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;">
+                                        <div class="form-group">
+                                            <label class="form-label">Circunf. Cintura</label>
+                                            <input type="number" id="waistCm" class="form-input" placeholder="Ex: 80" min="40" max="250" data-validate="true">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Circunf. Quadril</label>
+                                            <input type="number" id="hipCm" class="form-input" placeholder="Ex: 95" min="40" max="250" data-validate="true">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Circunf. Abdomen</label>
+                                            <input type="number" id="circAbdomen" class="form-input" placeholder="Ex: 85" min="40" max="250">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Circunf. Tórax</label>
+                                            <input type="number" id="circTorax" class="form-input" placeholder="Ex: 98" min="40" max="250">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Circunf. Coxa</label>
+                                            <input type="number" id="circCoxa" class="form-input" placeholder="Ex: 55" min="20" max="150">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Circunf. Panturrilha</label>
+                                            <input type="number" id="circPanturrilha" class="form-input" placeholder="Ex: 38" min="15" max="100">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Circunf. Braço</label>
+                                            <input type="number" id="circBraco" class="form-input" placeholder="Ex: 32" min="15" max="100">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Circunf. Braço Contr.</label>
+                                            <input type="number" id="circBracoContr" class="form-input" placeholder="Ex: 35" min="15" max="100">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Circunf. Antebraço</label>
+                                            <input type="number" id="circAntebraco" class="form-input" placeholder="Ex: 27" min="10" max="80">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Circunf. Punho</label>
+                                            <input type="number" id="circPunho" class="form-input" placeholder="Ex: 17" min="10" max="50">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column: Reference Image (Medidas) prominently displayed -->
+                                <div>
+                                    <h4 style="margin-bottom: 12px; color: var(--primary-color); border-bottom: 2px solid #007aff; padding-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
+                                        <span>📌 Guia Ilustrativo de Medidas</span>
+                                        <small style="font-size: 11px; font-weight: normal; color: #666;">(Clique para ampliar)</small>
+                                    </h4>
+                                    <div style="background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px; text-align: center;">
+                                        <a href="assets/medidas.png" target="_blank" title="Clique para abrir em tamanho real">
+                                            <img src="assets/medidas.png" alt="Guia de Medidas" style="max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: transform 0.2s ease; cursor: pointer;">
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -297,41 +383,59 @@
                         </div>
                     </div>
 
-                    <div class="accordion">
-                        <div class="accordion-header" onclick="toggleAccordion(this)">
-                            Skinfolds (Jackson &amp; Pollock - 7 sites)
-                            <span class="accordion-icon">▼</span>
+                    <div class="card" style="border: 2px solid var(--primary-color); margin-top: 15px;">
+                        <div class="card-header" style="background: #007aff; color: white;">
+                            <span>📐 Skinfolds (Jackson & Pollock - 7 sites) e Guia Anatomico de Dobras</span>
                         </div>
-                        <div class="accordion-content">
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label class="form-label">Triceps (mm)</label>
-                                    <input type="number" id="sfTriceps" class="form-input form-input-small" placeholder="12">
+                        <div class="card-content">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; align-items: start;">
+                                <div>
+                                    <h4 style="margin-bottom: 12px; color: var(--primary-color); border-bottom: 2px solid #007aff; padding-bottom: 5px;">✍️ Dobras Cutâneas (mm)</h4>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label class="form-label">Triceps (mm)</label>
+                                            <input type="number" id="sfTriceps" class="form-input form-input-small" placeholder="12">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Subscapular (mm)</label>
+                                            <input type="number" id="sfSubscapular" class="form-input form-input-small" placeholder="15">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Mid-Axillary (mm)</label>
+                                            <input type="number" id="sfAxillary" class="form-input form-input-small" placeholder="10">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Pectoral (mm)</label>
+                                            <input type="number" id="sfPectoral" class="form-input form-input-small" placeholder="8">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Abdominal (mm)</label>
+                                            <input type="number" id="sfAbdominal" class="form-input form-input-small" placeholder="20">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Suprailiac (mm)</label>
+                                            <input type="number" id="sfSuprailiac" class="form-input form-input-small" placeholder="18">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Thigh (mm)</label>
+                                            <input type="number" id="sfThigh" class="form-input form-input-small" placeholder="16">
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="form-group">
-                                    <label class="form-label">Subscapular (mm)</label>
-                                    <input type="number" id="sfSubscapular" class="form-input form-input-small" placeholder="15">
+                                <div>
+                                    <h4 style="margin-bottom: 12px; color: var(--primary-color); border-bottom: 2px solid #007aff; padding-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
+                                        <span>📌 Guia Anatomico de Dobras</span>
+                                        <small style="font-size: 11px; font-weight: normal; color: #666;">(Clique para ampliar)</small>
+                                    </h4>
+                                    <div style="background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px; text-align: center;">
+                                        <a href="assets/dobras.png" target="_blank" title="Clique para abrir em tamanho real">
+                                            <img src="assets/dobras.png" alt="Guia de Dobras" style="max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); cursor: pointer;">
+                                        </a>
+                                    </div>
                                 </div>
-                                <div class="form-group">
-                                    <label class="form-label">Mid-Axillary (mm)</label>
-                                    <input type="number" id="sfAxillary" class="form-input form-input-small" placeholder="10">
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Pectoral (mm)</label>
-                                    <input type="number" id="sfPectoral" class="form-input form-input-small" placeholder="8">
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Abdominal (mm)</label>
-                                    <input type="number" id="sfAbdominal" class="form-input form-input-small" placeholder="20">
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Suprailiac (mm)</label>
-                                    <input type="number" id="sfSuprailiac" class="form-input form-input-small" placeholder="18">
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Thigh (mm)</label>
-                                    <input type="number" id="sfThigh" class="form-input form-input-small" placeholder="16">
-                                </div>
+                            </div>
+                        </div>
+                    </div>
                             </div>
                         </div>
                     </div>
@@ -351,49 +455,49 @@
                         <div class="results-grid">
                             <div class="result-card">
                                 <div class="result-value" id="resultBmi">-</div>
-                                <div class="result-label">BMI</div>
+                                <div class="result-label">IMC (Índice de Massa Corporal)</div>
                                 <div id="bmiClassification" class="classification"></div>
                             </div>
                             <div class="result-card">
                                 <div class="result-value" id="resultWhr">-</div>
-                                <div class="result-label">WHR</div>
+                                <div class="result-label">RCQ (Relação Cintura-Quadril)</div>
                                 <div id="whrClassification" class="classification"></div>
                             </div>
                             <div class="result-card">
                                 <div class="result-value" id="resultBodyfatPercent">-</div>
-                                <div class="result-label">Body Fat %</div>
+                                <div class="result-label">% Gordura Corporal</div>
                             </div>
                             <div class="result-card">
                                 <div class="result-value" id="resultIdealWeight">-</div>
-                                <div class="result-label">Ideal Weight</div>
+                                <div class="result-label">Peso Ideal</div>
                             </div>
                         </div>
 
                         <div class="form-section">
-                            <div class="form-section-title">📊 4-Component Body Composition</div>
+                            <div class="form-section-title">📊 Composição Corporal em 4 Componentes</div>
                             <table class="composition-table">
                                 <tr>
-                                    <td class="component">Total Weight</td>
+                                    <td class="component">Peso Total</td>
                                     <td class="value" id="compTotalWeight">- kg</td>
                                     <td class="percent">100%</td>
                                 </tr>
                                 <tr>
-                                    <td class="component">Fat Mass</td>
+                                    <td class="component">Massa Gorda</td>
                                     <td class="value" id="compFatMass">- kg</td>
                                     <td class="percent" id="compFatPercent">-</td>
                                 </tr>
                                 <tr>
-                                    <td class="component">Bone Mass</td>
+                                    <td class="component">Massa Óssea</td>
                                     <td class="value" id="compBoneMass">- kg</td>
                                     <td class="percent" id="compBonePercent">-</td>
                                 </tr>
                                 <tr>
-                                    <td class="component">Muscle Mass</td>
+                                    <td class="component">Massa Muscular</td>
                                     <td class="value" id="compMuscleMass">- kg</td>
                                     <td class="percent" id="compMusclePercent">-</td>
                                 </tr>
                                 <tr>
-                                    <td class="component">Residual Weight</td>
+                                    <td class="component">Massa Residual</td>
                                     <td class="value" id="compResidualWeight">- kg</td>
                                     <td class="percent" id="compResidualPercent">-</td>
                                 </tr>
@@ -658,7 +762,10 @@
                         <button class="btn btn-danger" onclick="clearAllHistory()">
                             <i class="fas fa-trash"></i> Clear All History
                         </button>
-                        <select id="historyFilter" class="form-input" style="max-width: 200px;" onchange="filterHistory()">
+                        <select id="historyPersonFilter" class="form-input" style="max-width: 220px;" onchange="filterHistory()">
+                            <option value="all">Todos os Avaliados</option>
+                        </select>
+                        <select id="historyFilter" class="form-input" style="max-width: 180px;" onchange="filterHistory()">
                             <option value="all">All Sessions</option>
                             <option value="last7">Last 7 days</option>
                             <option value="last30">Last 30 days</option>
@@ -716,6 +823,7 @@
                                 <thead>
                                     <tr>
                                         <th>Date</th>
+                                        <th>Nome / Person</th>
                                         <th>Weight (kg)</th>
                                         <th>BMI</th>
                                         <th>Body Fat %</th>
@@ -746,6 +854,116 @@
                             <i class="fas fa-trash"></i> Clear All History
                         </button>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 7: Patients Management -->
+        <div id="tab-patients" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    👥 Cadastro e Gestão de Pacientes / Avaliados
+                </div>
+                <div class="card-content">
+                    <div class="form-section">
+                        <div class="form-section-title">➕ Cadastrar Novo Paciente / Avaliado</div>
+                        <div class="form-row">
+                            <div class="form-group" style="flex: 2;">
+                                <label class="form-label">Nome Completo</label>
+                                <input type="text" id="newPatientName" class="form-input" placeholder="Ex: Maria Oliveira">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Idade (anos)</label>
+                                <input type="number" id="newPatientAge" class="form-input" placeholder="Ex: 35">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Sexo</label>
+                                <select id="newPatientSex" class="form-input">
+                                    <option value="M">Masculino</option>
+                                    <option value="F">Feminino</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Altura (cm)</label>
+                                <input type="number" id="newPatientHeight" class="form-input" placeholder="Ex: 165">
+                            </div>
+                        </div>
+                        <button class="btn btn-success" onclick="HealthController.registerNewPatient()">
+                            <i class="fas fa-user-plus"></i> Salvar Cadastro do Paciente
+                        </button>
+                    </div>
+
+                    <div class="form-section" style="margin-top: 30px;">
+                        <div class="form-section-title">📋 Pacientes Cadastrados no Banco de Dados</div>
+                        <div class="history-table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Idade</th>
+                                        <th>Sexo</th>
+                                        <th>Altura</th>
+                                        <th>Total de Avaliações</th>
+                                        <th>Última Avaliação</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patientsTableBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Edição de Paciente -->
+        <div id="editPatientModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
+            <div style="background: white; border-radius: 12px; padding: 25px; width: 90%; max-width: 500px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                <h3 style="margin-top: 0; color: #007aff; border-bottom: 2px solid #e3f2fd; padding-bottom: 10px; font-size: 18px;">
+                    ✏️ Editar Cadastro do Paciente
+                </h3>
+                <input type="hidden" id="editPatientOldName">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label class="form-label">Nome Completo</label>
+                    <input type="text" id="editPatientName" class="form-input">
+                </div>
+                <div class="form-row" style="margin-bottom: 15px;">
+                    <div class="form-group">
+                        <label class="form-label">Idade (anos)</label>
+                        <input type="number" id="editPatientAge" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Sexo</label>
+                        <select id="editPatientSex" class="form-input">
+                            <option value="M">Masculino</option>
+                            <option value="F">Feminino</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Altura (cm)</label>
+                        <input type="number" id="editPatientHeight" class="form-input">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                    <button class="btn btn-secondary" onclick="HealthController.closeEditPatientModal()">Cancelar</button>
+                    <button class="btn btn-success" onclick="HealthController.saveEditedPatient()">
+                        <i class="fas fa-check"></i> Salvar Alterações
+                    </button>
+                </div>
+            </div>
+        <!-- Modal de Gerenciamento de Avaliações do Paciente -->
+        <div id="patientSessionsModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
+            <div style="background: white; border-radius: 12px; padding: 25px; width: 95%; max-width: 750px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-height: 85vh; overflow-y: auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e3f2fd; padding-bottom: 10px; margin-bottom: 15px;">
+                    <h3 style="margin: 0; color: #007aff; font-size: 18px;" id="patientSessionsModalTitle">
+                        📋 Avaliações do Paciente
+                    </h3>
+                    <button class="btn btn-secondary btn-small" onclick="HealthController.closePatientSessionsModal()">✕ Fechar</button>
+                </div>
+                <div id="patientSessionsModalContent">
+                    <!-- Dynamic list of evaluation sessions -->
                 </div>
             </div>
         </div>
@@ -839,6 +1057,36 @@
                 };
             },
 
+            // Patients registry storage
+            async getPatients() {
+                try {
+                    const data = JSON.parse(localStorage.getItem('fitlogPatients') || '[]');
+                    return Array.isArray(data) ? data : [];
+                } catch (e) {
+                    return [];
+                }
+            },
+            
+            async savePatient(patient) {
+                const patients = await this.getPatients();
+                const cleanName = (patient.name || '').trim();
+                if (!cleanName) return;
+                const index = patients.findIndex(p => (p.name || '').trim().toLowerCase() === cleanName.toLowerCase());
+                if (index >= 0) {
+                    patients[index] = { ...patients[index], ...patient, name: cleanName };
+                } else {
+                    patients.push({ ...patient, name: cleanName, createdAt: new Date().toISOString() });
+                }
+                localStorage.setItem('fitlogPatients', JSON.stringify(patients));
+            },
+            
+            async deletePatientRecord(name) {
+                const patients = await this.getPatients();
+                const cleanName = (name || '').trim().toLowerCase();
+                const filtered = patients.filter(p => (p.name || '').trim().toLowerCase() !== cleanName);
+                localStorage.setItem('fitlogPatients', JSON.stringify(filtered));
+            },
+
             async saveSession(sessionData) {
                 const session = {
                     ...sessionData,
@@ -860,15 +1108,19 @@
             async getSessions(limit = 100) {
                 try {
                     const sessions = await this.collection.find({}).toArray();
-                    console.log('Raw sessions from DB:', sessions); // DEBUG
                     
                     if (!Array.isArray(sessions)) {
-                        console.warn('Sessions is not an array:', sessions);
                         return [];
                     }
                     
                     return sessions
-                        .filter(session => session && typeof session === 'object')
+                        .filter(session => {
+                            if (!session || typeof session !== 'object') return false;
+                            // Filter out dummy registration sessions (70kg dummy session created on registration without assessment)
+                            if (session.isProfileOnly) return false;
+                            if (session.weight === 70 && !session.bmi && !session.bodyFat && !session.waist) return false;
+                            return true;
+                        })
                         .sort((a, b) => {
                             const dateA = a.timestamp ? new Date(a.timestamp) : new Date(0);
                             const dateB = b.timestamp ? new Date(b.timestamp) : new Date(0);
@@ -921,7 +1173,6 @@
 
         // ========== MODEL: FITNESS CALCULATIONS ==========
         const FitnessCalculator = {
-            // ... (ALL YOUR EXISTING CALCULATION FUNCTIONS FROM THE ORIGINAL CODE)
             // Body Composition
             calculateBMI(weightKg, heightCm) {
                 if (!weightKg || !heightCm || heightCm === 0) return null;
@@ -931,12 +1182,12 @@
 
             classifyBMI(bmi) {
                 if (!bmi) return { classification: "N/A", className: "", score: 3 };
-                if (bmi < 18.5) return { classification: "Underweight", className: "classification-warning", score: 3 };
-                if (bmi < 25) return { classification: "Normal", className: "classification-normal", score: 5 };
-                if (bmi < 30) return { classification: "Overweight", className: "classification-warning", score: 2 };
-                if (bmi < 35) return { classification: "Obesity I", className: "classification-danger", score: 1 };
-                if (bmi < 40) return { classification: "Obesity II", className: "classification-danger", score: 0 };
-                return { classification: "Obesity III", className: "classification-danger", score: 0 };
+                if (bmi < 18.5) return { classification: "Abaixo do Peso", className: "classification-warning", score: 3 };
+                if (bmi < 25) return { classification: "Peso Normal (Eutrofia)", className: "classification-normal", score: 5 };
+                if (bmi < 30) return { classification: "Sobrepeso", className: "classification-warning", score: 2 };
+                if (bmi < 35) return { classification: "Obesidade I", className: "classification-danger", score: 1 };
+                if (bmi < 40) return { classification: "Obesidade II", className: "classification-danger", score: 0 };
+                return { classification: "Obesidade III", className: "classification-danger", score: 0 };
             },
 
             calculateWHR(waistCm, hipCm) {
@@ -947,13 +1198,13 @@
             classifyWHR(whr, sex) {
                 if (!whr) return { classification: "N/A", className: "", score: 3 };
                 if (sex === 'M') {
-                    if (whr < 0.90) return { classification: "Low risk", className: "classification-normal", score: 5 };
-                    if (whr < 0.99) return { classification: "Moderate", className: "classification-warning", score: 3 };
-                    return { classification: "High risk", className: "classification-danger", score: 1 };
+                    if (whr < 0.90) return { classification: "Baixo Risco", className: "classification-normal", score: 5 };
+                    if (whr < 0.99) return { classification: "Risco Moderado", className: "classification-warning", score: 3 };
+                    return { classification: "Alto Risco", className: "classification-danger", score: 1 };
                 } else {
-                    if (whr < 0.80) return { classification: "Low risk", className: "classification-normal", score: 5 };
-                    if (whr < 0.84) return { classification: "Moderate", className: "classification-warning", score: 3 };
-                    return { classification: "High risk", className: "classification-danger", score: 1 };
+                    if (whr < 0.80) return { classification: "Baixo Risco", className: "classification-normal", score: 5 };
+                    if (whr < 0.84) return { classification: "Risco Moderado", className: "classification-warning", score: 3 };
+                    return { classification: "Alto Risco", className: "classification-danger", score: 1 };
                 }
             },
 
@@ -1201,11 +1452,20 @@
             
             loadExampleData() {
                 // Set example values
+                document.getElementById('personName').value = 'João Silva';
                 document.getElementById('heightCm').value = '175';
                 document.getElementById('weightKg').value = '70';
                 document.getElementById('ageYears').value = '30';
                 document.getElementById('waistCm').value = '80';
                 document.getElementById('hipCm').value = '95';
+                document.getElementById('circAbdomen').value = '82';
+                document.getElementById('circTorax').value = '98';
+                document.getElementById('circCoxa').value = '56';
+                document.getElementById('circPanturrilha').value = '38';
+                document.getElementById('circBraco').value = '33';
+                document.getElementById('circBracoContr').value = '36';
+                document.getElementById('circAntebraco').value = '28';
+                document.getElementById('circPunho').value = '17';
                 document.getElementById('diameterRadio').value = '5.2';
                 document.getElementById('diameterFemur').value = '9.5';
                 
@@ -1221,15 +1481,30 @@
             
             updateUserData() {
                 const userData = {
+                    // Person Info
+                    personName: (document.getElementById('personName')?.value || '').trim() || 'Sem Nome',
+
                     // Basic info
                     height: parseFloat(document.getElementById('heightCm').value),
                     weight: parseFloat(document.getElementById('weightKg').value),
                     age: parseInt(document.getElementById('ageYears').value),
                     sex: document.getElementById('sex').value,
                     
-                    // Composition
+                    // Composition & Circumferences
                     waist: parseFloat(document.getElementById('waistCm').value),
                     hip: parseFloat(document.getElementById('hipCm').value),
+                    measurements: {
+                        cintura: parseFloat(document.getElementById('waistCm').value) || null,
+                        quadril: parseFloat(document.getElementById('hipCm').value) || null,
+                        abdomen: parseFloat(document.getElementById('circAbdomen').value) || null,
+                        torax: parseFloat(document.getElementById('circTorax').value) || null,
+                        coxa: parseFloat(document.getElementById('circCoxa').value) || null,
+                        panturrilha: parseFloat(document.getElementById('circPanturrilha').value) || null,
+                        braco: parseFloat(document.getElementById('circBraco').value) || null,
+                        bracoContr: parseFloat(document.getElementById('circBracoContr').value) || null,
+                        antebraco: parseFloat(document.getElementById('circAntebraco').value) || null,
+                        punho: parseFloat(document.getElementById('circPunho').value) || null
+                    },
                     diameters: {
                         wrist: parseFloat(document.getElementById('diameterRadio').value),
                         knee: parseFloat(document.getElementById('diameterFemur').value)
@@ -1297,24 +1572,10 @@
                     
                     console.log('✅ Session saved:', savedSession);
                     
-                    // 2. Get updated sessions
-                    const updatedSessions = await HealthModel.getSessions();
-                    console.log('📊 Total sessions now:', updatedSessions.length);
+                    // 2. Refresh history with current filters
+                    await this.refreshHistory();
                     
-                    // 3. Destroy existing DataTable
-                    if ($.fn.DataTable.isDataTable('#historyTable')) {
-                        $('#historyTable').DataTable().destroy();
-                        console.log('🗑️ Destroyed old DataTable');
-                    }
-                    
-                    // 4. Update the table
-                    this.updateHistoryTable(updatedSessions);
-                    
-                    // 5. Update charts
-                    this.updateProgressChart(updatedSessions);
-                    this.updateComparison(updatedSessions);
-                    
-                    // 6. Show success
+                    // 3. Show success
                     this.showSaveSuccess(savedSession);
                     
                     return savedSession;
@@ -1347,7 +1608,7 @@
                         <i class="fas fa-check-circle" style="font-size: 20px;"></i>
                         <div>
                             <strong>Session Saved!</strong><br>
-                            <small>Added to history on ${session.date || 'just now'}</small>
+                            <small>Saved for ${session.personName || 'person'} on ${session.date || 'just now'}</small>
                         </div>
                     </div>
                 `;
@@ -1372,7 +1633,7 @@
                     }
                     
                     this.populateFormWithSession(latestSession);
-                    alert(`Loaded session from ${latestSession.date}`);
+                    alert(`Loaded session for ${latestSession.personName || 'person'} from ${latestSession.date}`);
                 } catch (error) {
                     console.error('Error loading session:', error);
                     alert('Error loading session. Please try again.');
@@ -1380,6 +1641,9 @@
             },
             
             populateFormWithSession(session) {
+                // Person info
+                if (session.personName) document.getElementById('personName').value = session.personName;
+
                 // Basic info
                 if (session.height) document.getElementById('heightCm').value = session.height;
                 if (session.weight) document.getElementById('weightKg').value = session.weight;
@@ -1389,6 +1653,18 @@
                 // Circumferences
                 if (session.waist) document.getElementById('waistCm').value = session.waist;
                 if (session.hip) document.getElementById('hipCm').value = session.hip;
+                if (session.measurements) {
+                    if (session.measurements.cintura) document.getElementById('waistCm').value = session.measurements.cintura;
+                    if (session.measurements.quadril) document.getElementById('hipCm').value = session.measurements.quadril;
+                    if (session.measurements.abdomen) document.getElementById('circAbdomen').value = session.measurements.abdomen;
+                    if (session.measurements.torax) document.getElementById('circTorax').value = session.measurements.torax;
+                    if (session.measurements.coxa) document.getElementById('circCoxa').value = session.measurements.coxa;
+                    if (session.measurements.panturrilha) document.getElementById('circPanturrilha').value = session.measurements.panturrilha;
+                    if (session.measurements.braco) document.getElementById('circBraco').value = session.measurements.braco;
+                    if (session.measurements.bracoContr) document.getElementById('circBracoContr').value = session.measurements.bracoContr;
+                    if (session.measurements.antebraco) document.getElementById('circAntebraco').value = session.measurements.antebraco;
+                    if (session.measurements.punho) document.getElementById('circPunho').value = session.measurements.punho;
+                }
                 
                 // Diameters
                 if (session.diameters) {
@@ -1427,13 +1703,404 @@
                 generatePrescription();
             },
             
+            async updatePatientDatalist(allSessions) {
+                const datalist = document.getElementById('existingPatientsList');
+                if (!datalist) return;
+                
+                const uniqueNames = new Set();
+                (allSessions || []).forEach(s => {
+                    if (s.personName && s.personName.trim()) {
+                        uniqueNames.add(s.personName.trim());
+                    }
+                });
+                
+                let optionsHtml = '';
+                Array.from(uniqueNames).sort().forEach(name => {
+                    optionsHtml += `<option value="${name}"></option>`;
+                });
+                
+                datalist.innerHTML = optionsHtml;
+            },
+
+            async onPatientSelectChange(val) {
+                if (val === '__NEW__') {
+                    showTab('patients');
+                    const selectElem = document.getElementById('patientSelect');
+                    if (selectElem) selectElem.value = '';
+                    return;
+                }
+                if (!val) {
+                    document.getElementById('personName').value = '';
+                    return;
+                }
+                document.getElementById('personName').value = val;
+                await this.onPersonSelected(val);
+            },
+
+            async onPersonSelected(name) {
+                if (!name || !name.trim()) return;
+                const cleanName = name.trim();
+                const allSessions = await HealthModel.getSessions();
+                const patientSessions = allSessions.filter(s => (s.personName || '').trim() === cleanName);
+                
+                if (patientSessions.length > 0) {
+                    const latest = patientSessions[0];
+                    this.populateFormWithSession(latest);
+                    this.showNotification(`Carregados dados do paciente: ${cleanName}`, 'info');
+                }
+            },
+
+            async registerNewPatient() {
+                const nameInput = document.getElementById('newPatientName');
+                const ageInput = document.getElementById('newPatientAge');
+                const sexInput = document.getElementById('newPatientSex');
+                const heightInput = document.getElementById('newPatientHeight');
+                
+                const name = nameInput ? nameInput.value.trim() : '';
+                if (!name) {
+                    alert('Por favor, informe o nome completo do paciente.');
+                    if (nameInput) nameInput.focus();
+                    return;
+                }
+                
+                const session = {
+                    id: Date.now(),
+                    timestamp: new Date().toISOString(),
+                    date: new Date().toLocaleDateString('pt-BR', {
+                        year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                    }),
+                    personName: name,
+                    age: ageInput && ageInput.value ? parseFloat(ageInput.value) : 30,
+                    sex: sexInput ? sexInput.value : 'M',
+                    height: heightInput && heightInput.value ? parseFloat(heightInput.value) : 170,
+                    weight: 70
+                };
+                
+                try {
+                    await HealthModel.saveSession(session);
+                    this.showNotification(`Paciente "${name}" cadastrado com sucesso!`, 'success');
+                    if (nameInput) nameInput.value = '';
+                    if (ageInput) ageInput.value = '';
+                    if (heightInput) heightInput.value = '';
+                    
+                    await this.refreshHistory();
+                    await this.selectPatientForEvaluation(name);
+                } catch (e) {
+                    console.error('Erro ao cadastrar paciente:', e);
+                    alert('Erro ao cadastrar paciente. Tente novamente.');
+                }
+            },
+
+            async selectPatientForEvaluation(name) {
+                showTab('composition');
+                const selectElem = document.getElementById('patientSelect');
+                if (selectElem) selectElem.value = name;
+                document.getElementById('personName').value = name;
+                await this.onPersonSelected(name);
+            },
+
+            async editPatientModal(oldName) {
+                const registeredPatients = await HealthModel.getPatients();
+                const allSessions = await HealthModel.getSessions();
+                
+                const reg = registeredPatients.find(p => (p.name || '').trim().toLowerCase() === oldName.trim().toLowerCase());
+                const patientSessions = allSessions.filter(s => (s.personName || '').trim().toLowerCase() === oldName.trim().toLowerCase());
+                const latest = patientSessions.length > 0 ? patientSessions[0] : null;
+                
+                document.getElementById('editPatientOldName').value = oldName;
+                document.getElementById('editPatientName').value = oldName;
+                document.getElementById('editPatientAge').value = reg?.age || latest?.age || '';
+                document.getElementById('editPatientSex').value = reg?.sex || latest?.sex || 'M';
+                document.getElementById('editPatientHeight').value = reg?.height || latest?.height || '';
+                
+                const modal = document.getElementById('editPatientModal');
+                if (modal) modal.style.display = 'flex';
+            },
+
+            closeEditPatientModal() {
+                const modal = document.getElementById('editPatientModal');
+                if (modal) modal.style.display = 'none';
+            },
+
+            async saveEditedPatient() {
+                const oldName = document.getElementById('editPatientOldName').value;
+                const newName = document.getElementById('editPatientName').value.trim();
+                const newAge = parseFloat(document.getElementById('editPatientAge').value);
+                const newSex = document.getElementById('editPatientSex').value;
+                const newHeight = parseFloat(document.getElementById('editPatientHeight').value);
+                
+                if (!newName) {
+                    alert('Por favor, informe um nome válido.');
+                    return;
+                }
+                
+                try {
+                    // Update patient registry
+                    await HealthModel.deletePatientRecord(oldName);
+                    await HealthModel.savePatient({
+                        name: newName,
+                        age: isNaN(newAge) ? '' : newAge,
+                        sex: newSex || 'M',
+                        height: isNaN(newHeight) ? '' : newHeight
+                    });
+
+                    // Update all sessions matching oldName
+                    const allSessions = await HealthModel.getSessions();
+                    for (const s of allSessions) {
+                        if ((s.personName || '').trim().toLowerCase() === oldName.trim().toLowerCase()) {
+                            s.personName = newName;
+                            if (!isNaN(newAge)) s.age = newAge;
+                            if (newSex) s.sex = newSex;
+                            if (!isNaN(newHeight)) s.height = newHeight;
+                        }
+                    }
+                    
+                    // Save sessions back to DB
+                    await HealthModel.clearAllSessions();
+                    for (const s of allSessions) {
+                        await HealthModel.collection.insert(s);
+                    }
+                    
+                    this.closeEditPatientModal();
+                    this.showNotification(`Cadastro do paciente "${newName}" atualizado com sucesso!`, 'success');
+                    
+                    if (document.getElementById('personName').value.trim().toLowerCase() === oldName.trim().toLowerCase()) {
+                        document.getElementById('personName').value = newName;
+                        if (!isNaN(newAge)) document.getElementById('ageYears').value = newAge;
+                        if (newSex) document.getElementById('sex').value = newSex;
+                        if (!isNaN(newHeight)) document.getElementById('heightCm').value = newHeight;
+                    }
+                    
+                    await this.refreshHistory();
+                } catch (e) {
+                    console.error('Erro ao atualizar paciente:', e);
+                    alert('Erro ao atualizar paciente. Tente novamente.');
+                }
+            },
+
+            async deletePatient(name) {
+                if (confirm(`Tem certeza que deseja excluir o paciente "${name}" e todo seu histórico de avaliações?`)) {
+                    try {
+                        await HealthModel.deletePatientRecord(name);
+                        const allSessions = await HealthModel.getSessions();
+                        const toKeep = allSessions.filter(s => (s.personName || '').trim().toLowerCase() !== name.trim().toLowerCase());
+                        await HealthModel.clearAllSessions();
+                        for (const s of toKeep) {
+                            await HealthModel.collection.insert(s);
+                        }
+                        this.showNotification(`Paciente "${name}" e seu histórico foram excluídos.`, 'warning');
+                        await this.refreshHistory();
+                    } catch (e) {
+                        console.error('Erro ao excluir paciente:', e);
+                        alert('Erro ao excluir paciente. Tente novamente.');
+                    }
+                }
+            },
+
+            async viewPatientSessionsModal(patientName) {
+                const allSessions = await HealthModel.getSessions();
+                const patientSessions = allSessions.filter(s => (s.personName || '').trim().toLowerCase() === patientName.trim().toLowerCase());
+                
+                document.getElementById('patientSessionsModalTitle').textContent = `📋 Avaliações de ${patientName}`;
+                const container = document.getElementById('patientSessionsModalContent');
+                
+                if (patientSessions.length === 0) {
+                    container.innerHTML = `<div style="text-align: center; color: #666; padding: 30px;">
+                        <i class="fas fa-clipboard-list" style="font-size: 48px; opacity: 0.3; margin-bottom: 10px;"></i>
+                        <p style="margin: 0; font-size: 15px;">Nenhuma avaliação realizada ainda para este paciente.</p>
+                    </div>`;
+                } else {
+                    let html = `
+                        <table class="composition-table" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                            <thead>
+                                <tr style="background: #f0f4f8; border-bottom: 2px solid #d0dbe5;">
+                                    <th style="padding: 10px; text-align: left;">Data da Avaliação</th>
+                                    <th style="padding: 10px; text-align: left;">Peso (kg)</th>
+                                    <th style="padding: 10px; text-align: left;">IMC</th>
+                                    <th style="padding: 10px; text-align: left;">% Gordura</th>
+                                    <th style="padding: 10px; text-align: center;">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    
+                    patientSessions.forEach(s => {
+                        const safeName = patientName.replace(/'/g, "\\'");
+                        html += `
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 12px 10px;"><strong>${s.date || 'N/A'}</strong></td>
+                                <td style="padding: 12px 10px;">${s.weight ? s.weight.toFixed(1) + ' kg' : '-'}</td>
+                                <td style="padding: 12px 10px;">${s.bmi ? s.bmi.toFixed(1) : '-'}</td>
+                                <td style="padding: 12px 10px;">${s.bodyFat ? s.bodyFat.toFixed(1) + '%' : '-'}</td>
+                                <td style="padding: 12px 10px; text-align: center; white-space: nowrap;">
+                                    <button class="btn btn-primary btn-small" onclick="HealthController.loadSession(${s.id}); HealthController.closePatientSessionsModal();">
+                                        <i class="fas fa-folder-open"></i> Carregar
+                                    </button>
+                                    <button class="btn btn-danger btn-small" onclick="HealthController.deleteSpecificSession(${s.id}, '${safeName}')">
+                                        <i class="fas fa-trash"></i> Excluir Esta
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += `</tbody></table>`;
+                    container.innerHTML = html;
+                }
+                
+                const modal = document.getElementById('patientSessionsModal');
+                if (modal) modal.style.display = 'flex';
+            },
+
+            closePatientSessionsModal() {
+                const modal = document.getElementById('patientSessionsModal');
+                if (modal) modal.style.display = 'none';
+            },
+
+            async deleteSpecificSession(sessionId, patientName) {
+                if (confirm(`Tem certeza que deseja excluir esta avaliação específica de ${patientName}? As outras avaliações continuarão salvas.`)) {
+                    await this.deleteSession(sessionId);
+                    await this.viewPatientSessionsModal(patientName);
+                }
+            },
+
+            async updatePatientsUI(allSessions) {
+                const selectElem = document.getElementById('patientSelect');
+                const tableBody = document.getElementById('patientsTableBody');
+                
+                const registeredPatients = await HealthModel.getPatients();
+                const patientsMap = {};
+                
+                // Add registered patients
+                registeredPatients.forEach(p => {
+                    const name = (p.name || '').trim();
+                    if (name) {
+                        patientsMap[name] = {
+                            name: name,
+                            age: p.age || '',
+                            sex: p.sex || 'M',
+                            height: p.height || '',
+                            sessionsCount: 0,
+                            latestSession: null
+                        };
+                    }
+                });
+                
+                // Match actual evaluation sessions
+                (allSessions || []).forEach(s => {
+                    const name = (s.personName || 'Sem Nome').trim();
+                    if (!patientsMap[name]) {
+                        patientsMap[name] = {
+                            name: name,
+                            age: s.age || '',
+                            sex: s.sex || 'M',
+                            height: s.height || '',
+                            sessionsCount: 0,
+                            latestSession: s
+                        };
+                    }
+                    if (!patientsMap[name].latestSession) {
+                        patientsMap[name].latestSession = s;
+                    }
+                    if (s.age) patientsMap[name].age = s.age;
+                    if (s.sex) patientsMap[name].sex = s.sex;
+                    if (s.height) patientsMap[name].height = s.height;
+                    patientsMap[name].sessionsCount++;
+                });
+                
+                if (selectElem) {
+                    const currentValue = selectElem.value;
+                    let selectHtml = '<option value="">-- Selecione um Paciente Cadastrado --</option>';
+                    selectHtml += '<option value="__NEW__">➕ Cadastrar Novo Paciente...</option>';
+                    
+                    Object.keys(patientsMap).sort().forEach(name => {
+                        const p = patientsMap[name];
+                        const countText = p.sessionsCount > 0 ? `${p.sessionsCount} avaliação/ões` : 'Novo paciente (0 avaliações)';
+                        selectHtml += `<option value="${name}">${p.name} (${countText})</option>`;
+                    });
+                    
+                    selectElem.innerHTML = selectHtml;
+                    if (currentValue && selectElem.querySelector(`option[value="${CSS.escape(currentValue)}"]`)) {
+                        selectElem.value = currentValue;
+                    }
+                }
+                
+                if (tableBody) {
+                    const patientNames = Object.keys(patientsMap).sort();
+                    if (patientNames.length === 0) {
+                        tableBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 25px; color: #777;">Nenhum paciente cadastrado ainda. Clique acima para cadastrar o primeiro!</td></tr>`;
+                        return;
+                    }
+                    
+                    let tableHtml = '';
+                    patientNames.forEach(name => {
+                        const p = patientsMap[name];
+                        const s = p.latestSession;
+                        const safeName = p.name.replace(/'/g, "\\'");
+                        const sessionsBadge = p.sessionsCount > 0 
+                            ? `<button class="btn btn-secondary btn-small" onclick="HealthController.viewPatientSessionsModal('${safeName}')" style="cursor: pointer;"><i class="fas fa-list"></i> ${p.sessionsCount} avaliações</button>`
+                            : `<span style="background: #fff3e0; color: #e65100; padding: 3px 8px; border-radius: 12px; font-weight: bold; font-size: 12px;">0 avaliações</span>`;
+                        const lastDate = s ? (s.date || '-') : 'Nenhuma avaliação realizada';
+                        
+                        tableHtml += `
+                            <tr>
+                                <td><strong>${p.name}</strong></td>
+                                <td>${p.age ? p.age + ' anos' : '-'}</td>
+                                <td>${p.sex === 'F' ? 'Feminino' : 'Masculino'}</td>
+                                <td>${p.height ? p.height + ' cm' : '-'}</td>
+                                <td>${sessionsBadge}</td>
+                                <td>${lastDate}</td>
+                                <td>
+                                    <button class="btn btn-primary btn-small" onclick="HealthController.selectPatientForEvaluation('${safeName}')">
+                                        <i class="fas fa-play"></i> Avaliar
+                                    </button>
+                                    <button class="btn btn-secondary btn-small" onclick="HealthController.viewPatientSessionsModal('${safeName}')" title="Gerenciar Avaliações">
+                                        <i class="fas fa-list"></i> Ver Avaliações
+                                    </button>
+                                    <button class="btn btn-warning btn-small" onclick="HealthController.editPatientModal('${safeName}')">
+                                        <i class="fas fa-edit"></i> Editar
+                                    </button>
+                                    <button class="btn btn-danger btn-small" onclick="HealthController.deletePatient('${safeName}')">
+                                        <i class="fas fa-trash"></i> Excluir
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                    tableBody.innerHTML = tableHtml;
+                }
+            },
+
+            async updatePersonFilterDropdown(allSessions) {
+                const personSelect = document.getElementById('historyPersonFilter');
+                if (!personSelect) return;
+                
+                const currentValue = personSelect.value;
+                const peopleCount = {};
+                
+                (allSessions || []).forEach(s => {
+                    const name = s.personName || 'Sem Nome';
+                    peopleCount[name] = (peopleCount[name] || 0) + 1;
+                });
+                
+                let html = '<option value="all">Todos os Avaliados</option>';
+                Object.keys(peopleCount).sort().forEach(name => {
+                    html += `<option value="${name}">${name} (${peopleCount[name]})</option>`;
+                });
+                
+                personSelect.innerHTML = html;
+                if (currentValue && personSelect.querySelector(`option[value="${currentValue}"]`)) {
+                    personSelect.value = currentValue;
+                }
+            },
+
             async refreshHistory() {
                 try {
-                    const sessions = await HealthModel.getSessions();
-                    console.log('Retrieved sessions:', sessions); // DEBUG
-                    this.updateHistoryTable(sessions);
-                    this.updateProgressChart(sessions);
-                    this.updateComparison(sessions);
+                    const allSessions = await HealthModel.getSessions();
+                    await this.updatePersonFilterDropdown(allSessions);
+                    await this.updatePatientDatalist(allSessions);
+                    await this.updatePatientsUI(allSessions);
+                    await this.filterHistory();
                 } catch (error) {
                     console.error('Error refreshing history:', error);
                     this.updateHistoryTable([]);
@@ -1441,9 +2108,18 @@
             },
             
             async filterHistory() {
-                const filter = document.getElementById('historyFilter').value;
-                const sessions = await HealthModel.getFilteredSessions(filter);
+                const dateFilter = document.getElementById('historyFilter')?.value || 'all';
+                const personFilter = document.getElementById('historyPersonFilter')?.value || 'all';
+                
+                let sessions = await HealthModel.getFilteredSessions(dateFilter);
+                
+                if (personFilter !== 'all') {
+                    sessions = sessions.filter(s => (s.personName || 'Sem Nome') === personFilter);
+                }
+                
                 this.updateHistoryTable(sessions);
+                this.updateProgressChart(sessions);
+                this.updateComparison(sessions);
             },
             
             updateHistoryTable(sessions) {
@@ -1460,11 +2136,11 @@
                     
                     tableBody.innerHTML = `
                         <tr>
-                            <td>-</td><td>-</td><td>-</td><td>-</td>
+                            <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
                             <td>-</td><td>-</td><td>-</td><td>-</td>
                         </tr>
                         <tr id="emptyMessageRow" style="display: none;">
-                            <td colspan="8" style="text-align: center; padding: 40px; color: #666; background: #f9f9f9;">
+                            <td colspan="9" style="text-align: center; padding: 40px; color: #666; background: #f9f9f9;">
                                 <div style="max-width: 400px; margin: 0 auto;">
                                     <i class="fas fa-clipboard-list" style="font-size: 64px; margin-bottom: 15px; opacity: 0.3; display: block;"></i>
                                     <h3 style="margin: 10px 0; color: #555;">No Assessment History</h3>
@@ -1508,6 +2184,7 @@
                     const row = document.createElement('tr');
                     row.innerHTML = `
                         <td>${session.date || 'N/A'}</td>
+                        <td><strong>${session.personName || 'Sem Nome'}</strong></td>
                         <td>${session.weight ? session.weight.toFixed(1) : '-'}</td>
                         <td>${session.bmi ? session.bmi.toFixed(1) : '-'}</td>
                         <td>${session.bodyFat ? session.bodyFat.toFixed(1) : '-'}</td>
@@ -1554,14 +2231,15 @@
                         autoWidth: false,
                         destroy: true,
                         columnDefs: [
-                            { width: '150px', targets: 0 }, // Date
-                            { width: '100px', targets: 1 }, // Weight
-                            { width: '80px', targets: 2 },  // BMI
-                            { width: '100px', targets: 3 }, // Body Fat
-                            { width: '80px', targets: 4 },  // WHR
-                            { width: '100px', targets: 5 }, // Rest HR
-                            { width: '100px', targets: 6 }, // VO₂ Max
-                            { width: '120px', targets: 7, orderable: false }
+                            { width: '130px', targets: 0 }, // Date
+                            { width: '130px', targets: 1 }, // Person Name
+                            { width: '90px', targets: 2 },  // Weight
+                            { width: '70px', targets: 3 },  // BMI
+                            { width: '90px', targets: 4 },  // Body Fat
+                            { width: '70px', targets: 5 },  // WHR
+                            { width: '90px', targets: 6 },  // Rest HR
+                            { width: '90px', targets: 7 },  // VO₂ Max
+                            { width: '110px', targets: 8, orderable: false }
                         ],
                         language: {
                             emptyTable: "No sessions available",
@@ -1877,11 +2555,12 @@
                     }
                     
                     // Create CSV header
-                    const headers = ['Date', 'Weight (kg)', 'BMI', 'Body Fat %', 'WHR', 'Resting HR', 'VO₂ Max', 'BMR', 'TDEE'];
+                    const headers = ['Date', 'Name', 'Weight (kg)', 'BMI', 'Body Fat %', 'WHR', 'Resting HR', 'VO₂ Max', 'BMR', 'TDEE'];
                     
                     // Create CSV rows
                     const rows = sessions.map(session => [
                         session.date,
+                        `"${session.personName || 'Sem Nome'}"`,
                         session.weight ? session.weight.toFixed(1) : '',
                         session.bmi ? session.bmi.toFixed(1) : '',
                         session.bodyFat ? session.bodyFat.toFixed(1) : '',
@@ -2099,11 +2778,20 @@
             validateInputs() {
                 let isValid = true;
                 document.querySelectorAll('[data-validate="true"]').forEach(input => {
-                    if (!input.value || isNaN(input.value)) {
-                        input.classList.add('validation-error');
-                        isValid = false;
+                    if (input.type === 'number') {
+                        if (!input.value || isNaN(input.value)) {
+                            input.classList.add('validation-error');
+                            isValid = false;
+                        } else {
+                            input.classList.remove('validation-error');
+                        }
                     } else {
-                        input.classList.remove('validation-error');
+                        if (!input.value || !input.value.trim()) {
+                            input.classList.add('validation-error');
+                            isValid = false;
+                        } else {
+                            input.classList.remove('validation-error');
+                        }
                     }
                 });
                 return isValid;
@@ -2150,9 +2838,9 @@
             // Body composition breakdown
             const fatMass = parseFloat((userData.weight * bodyFat / 100).toFixed(1));
             const estimatedResidual = userData.weight * 0.15;
-            let muscleMass = userData.weight - fatMass - boneMass - estimatedResidual;
+            let muscleMass = userData.weight - fatMass - (boneMass || 0) - estimatedResidual;
             muscleMass = Math.max(0, muscleMass);
-            const residualWeight = userData.weight - (fatMass + boneMass + muscleMass);
+            const residualWeight = userData.weight - (fatMass + (boneMass || 0) + muscleMass);
             
             // Display results
             document.getElementById('resultBmi').textContent = bmi ? bmi.toFixed(1) : '-';
@@ -2171,12 +2859,12 @@
             // Composition table
             document.getElementById('compTotalWeight').textContent = `${userData.weight.toFixed(1)} kg`;
             document.getElementById('compFatMass').textContent = `${fatMass.toFixed(1)} kg`;
-            document.getElementById('compBoneMass').textContent = `${boneMass.toFixed(1)} kg`;
+            document.getElementById('compBoneMass').textContent = `${boneMass ? boneMass.toFixed(1) : '-'} kg`;
             document.getElementById('compMuscleMass').textContent = `${muscleMass.toFixed(1)} kg`;
             document.getElementById('compResidualWeight').textContent = `${Math.max(0, residualWeight).toFixed(1)} kg`;
             
             document.getElementById('compFatPercent').textContent = `${((fatMass / userData.weight) * 100).toFixed(1)}%`;
-            document.getElementById('compBonePercent').textContent = `${((boneMass / userData.weight) * 100).toFixed(1)}%`;
+            document.getElementById('compBonePercent').textContent = boneMass ? `${((boneMass / userData.weight) * 100).toFixed(1)}%` : '-';
             document.getElementById('compMusclePercent').textContent = `${((muscleMass / userData.weight) * 100).toFixed(1)}%`;
             document.getElementById('compResidualPercent').textContent = `${((Math.max(0, residualWeight) / userData.weight) * 100).toFixed(1)}%`;
             

@@ -2,7 +2,7 @@
 // Internationalization system for Comprehensive Health & Fitness Assessment
 
 const I18NHealth = {
-    currentLang: 'en',
+    currentLang: 'pt',
     
     // Language files
     languages: {
