@@ -2195,6 +2195,9 @@
                             <button class="btn-history-action btn-primary btn-icon btn-small" onclick="HealthController.loadSession(${session.id})" title="Load">
                                 <i class="fas fa-upload"></i>
                             </button>
+                            <button class="btn-history-action btn-success btn-icon btn-small" onclick="window.open('relatorio.html?id=${session.id}', '_blank')" title="Gerar relatório (JPG/PDF)">
+                                <i class="fas fa-image"></i>
+                            </button>
                             <button class="btn-history-action btn-warning btn-icon btn-small" onclick="HealthController.exportSession(${session.id})" title="Export">
                                 <i class="fas fa-download"></i>
                             </button>

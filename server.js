@@ -14,8 +14,8 @@ const config = {
     //folder: '.',
     //enableSSL: false,
     enableSSL: true,
-    sslKey: 'localhost+2-key.pem',
-    sslCert: 'localhost+2.pem',
+    sslKey: 'localhost-key.pem',
+    sslCert: 'localhost.pem',
     cors: true,
     spaMode: true, // Single Page Application mode (redirect all to index.html)
     gzip: true,
@@ -404,7 +404,7 @@ httpServer.listen(config.port, () => {
     // Open browser automatically (optional)
     if (process.argv.includes('--open')) {
         const { exec } = require('child_process');
-        const url = `http://localhost:${config.port}`;
+        const url = config.enableSSL ? `https://localhost:${config.sslPort}` : `http://localhost:${config.port}`;
         const platform = process.platform;
         let command;
         

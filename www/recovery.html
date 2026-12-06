@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Recuperacao - Thifany Carol</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#1a2a6c;color:#fff;padding:40px;max-width:760px;margin:auto}
+button{background:#4caf50;color:#fff;border:0;padding:14px 28px;border-radius:8px;font-size:16px;cursor:pointer}
+button:disabled{background:#666}
+pre{background:rgba(0,0,0,.35);padding:16px;border-radius:8px;white-space:pre-wrap;font-size:13px}
+.ok{color:#8f8}.err{color:#ff8}
+</style>
+</head>
+<body>
+<h1>Recuperar historico: Thifany Carol</h1>
+<p>5 sessoes de 22/08/2026 encontradas no banco antigo (origem :8000).</p>
+<p><button id="btn" onclick="restore()">Restaurar no HealthFitnessDB</button></p>
+<pre id="log">Pronto. Clique acima.</pre>
+<script src="js/zangodb.min.js"></script>
+<script>
+const SESSIONS = [
+ {
+  "personName": "Thifany Carol",
+  "height": 162,
+  "weight": 63.95,
+  "age": 27,
+  "sex": "F",
+  "waist": 72.5,
+  "hip": 97,
+  "measurements": {
+   "cintura": 72.5,
+   "quadril": 97,
+   "abdomen": 72,
+   "torax": 89,
+   "coxa": 55.5,
+   "panturrilha": 34.5,
+   "braco": 29,
+   "bracoContr": 32,
+   "antebraco": 23,
+   "punho": 14.5
+  },
+  "diameters": {
+   "wrist": 14.5,
+   "knee": 8.0
+  },
+  "skinfolds": {
+   "triceps": 17,
+   "subscapular": 13,
+   "axillary": 13,
+   "pectoral": 6,
+   "abdominal": 27,
+   "suprailiac": 16,
+   "thigh": 22
+  },
+  "restingHR": 65,
+  "systolicBP": 120,
+  "diastolicBP": 80,
+  "bloodGlucose": 95,
+  "totalCholesterol": 180,
+  "activityLevel": "sedentary",
+  "rmBench": 60,
+  "rmSquat": 80,
+  "goal": "fat_loss",
+  "bmi": 24.367474470355123,
+  "bmiClass": {
+   "classification": "Peso Normal (Eutrofia)",
+   "className": "classification-normal",
+   "score": 5
+  },
+  "whr": 0.7474226804123711,
+  "whrClass": {
+   "classification": "Baixo Risco",
+   "className": "classification-normal",
+   "score": 5
+  },
+  "bodyFat": 22.643941564021816,
+  "bmr": 1424,
+  "vo2max": 40.886307692307696,
+  "tdee": 1709,
+  "id": 1787432971748.0,
+  "timestamp": "2026-08-22T21:09:31.748Z",
+  "date": "Aug 22, 2026, 06:09 PM"
+ },
+ {
+  "personName": "Thifany Carol",
+  "height": 162,
+  "weight": 63.95,
+  "age": 27,
+  "sex": "F",
+  "waist": 72.5,
+  "hip": 97,
+  "measurements": {
+   "cintura": 72.5,
+   "quadril": 97,
+   "abdomen": 72,
+   "torax": 89,
+   "coxa": 55.5,
+   "panturrilha": 34.5,
+   "braco": 29,
+   "bracoContr": 32,
+   "antebraco": 23,
+   "punho": 14.5
+  },
+  "diameters": {
+   "wrist": 14.5,
+   "knee": 8
+  },
+  "skinfolds": {
+   "triceps": 17,
+   "subscapular": 13,
+   "axillary": 13,
+   "pectoral": 6,
+   "abdominal": 27,
+   "suprailiac": 16,
+   "thigh": 22
+  },
+  "restingHR": 65,
+  "systolicBP": 120,
+  "diastolicBP": 80,
+  "bloodGlucose": 95,
+  "totalCholesterol": 180,
+  "activityLevel": "sedentary",
+  "rmBench": 60,
+  "rmSquat": 80,
+  "goal": "fat_loss",
+  "bmi": 24.367474470355123,
+  "bmiClass": {
+   "classification": "Peso Normal (Eutrofia)",
+   "className": "classification-normal",
+   "score": 5
+  },
+  "whr": 0.7474226804123711,
+  "whrClass": {
+   "classification": "Baixo Risco",
+   "className": "classification-normal",
+   "score": 5
+  },
+  "bodyFat": 22.643941564021816,
+  "bmr": 1424,
+  "vo2max": 40.886307692307696,
+  "tdee": 1709,
+  "id": 1787433273283.0,
+  "timestamp": "2026-08-22T21:14:33.283Z",
+  "date": "Aug 22, 2026, 06:14 PM"
+ },
+ {
+  "personName": "Thifany Carol",
+  "height": 162,
+  "weight": 65.0,
+  "age": 27,
+  "sex": "F",
+  "waist": 80.0,
+  "hip": 97,
+  "measurements": {
+   "cintura": 80.0,
+   "quadril": 97,
+   "abdomen": 72,
+   "torax": 89,
+   "coxa": 55.5,
+   "panturrilha": 34.5,
+   "braco": 29,
+   "bracoContr": 32,
+   "antebraco": 23,
+   "punho": 14.5
+  },
+  "diameters": {
+   "wrist": 14.5,
+   "knee": 8
+  },
+  "skinfolds": {
+   "triceps": 17,
+   "subscapular": 13,
+   "axillary": 13,
+   "pectoral": 6,
+   "abdominal": 27,
+   "suprailiac": 16,
+   "thigh": 22
+  },
+  "restingHR": 65,
+  "systolicBP": 120,
+  "diastolicBP": 80,
+  "bloodGlucose": 95,
+  "totalCholesterol": 180,
+  "activityLevel": "sedentary",
+  "rmBench": 60,
+  "rmSquat": 80,
+  "goal": "fat_loss",
+  "bmi": 24.76756591982929,
+  "bmiClass": {
+   "classification": "Peso Normal (Eutrofia)",
+   "className": "classification-normal",
+   "score": 5
+  },
+  "whr": 0.8247422680412371,
+  "whrClass": {
+   "classification": "Risco Moderado",
+   "className": "classification-warning",
+   "score": 3
+  },
+  "bodyFat": 22.643941564021816,
+  "bmr": 1434,
+  "vo2max": 40.886307692307696,
+  "tdee": 1721,
+  "id": 1787433314244.0,
+  "timestamp": "2026-08-22T21:15:14.244Z",
+  "date": "Aug 22, 2026, 06:15 PM"
+ },
+ {
+  "personName": "Thifany Carol",
+  "height": 162,
+  "weight": 63.95,
+  "age": 27,
+  "sex": "F",
+  "waist": 72.5,
+  "hip": 97,
+  "measurements": {
+   "cintura": 72.5,
+   "quadril": 97,
+   "abdomen": 72,
+   "torax": 89,
+   "coxa": 55.5,
+   "panturrilha": 34.5,
+   "braco": 29,
+   "bracoContr": 32,
+   "antebraco": 23,
+   "punho": 14.5
+  },
+  "diameters": {
+   "wrist": 14.5,
+   "knee": 8
+  },
+  "skinfolds": {
+   "triceps": 20,
+   "subscapular": 20,
+   "axillary": 20,
+   "pectoral": 62,
+   "abdominal": 27,
+   "suprailiac": 16,
+   "thigh": 22
+  },
+  "restingHR": 65,
+  "systolicBP": 120,
+  "diastolicBP": 80,
+  "bloodGlucose": 95,
+  "totalCholesterol": 180,
+  "activityLevel": "sedentary",
+  "rmBench": 60,
+  "rmSquat": 80,
+  "goal": "fat_loss",
+  "bmi": 24.367474470355123,
+  "bmiClass": {
+   "classification": "Peso Normal (Eutrofia)",
+   "className": "classification-normal",
+   "score": 5
+  },
+  "whr": 0.7474226804123711,
+  "whrClass": {
+   "classification": "Baixo Risco",
+   "className": "classification-normal",
+   "score": 5
+  },
+  "bodyFat": 32.785526187457265,
+  "bmr": 1424,
+  "vo2max": 40.886307692307696,
+  "tdee": 1709,
+  "id": 1787433501773.0,
+  "timestamp": "2026-08-22T21:18:21.773Z",
+  "date": "Aug 22, 2026, 06:18 PM"
+ },
+ {
+  "personName": "Thifany Carol",
+  "height": 162,
+  "weight": 61.75,
+  "age": 27,
+  "sex": "F",
+  "waist": 69.0,
+  "hip": 97.5,
+  "measurements": {
+   "cintura": 69.0,
+   "quadril": 97.5,
+   "abdomen": 70,
+   "torax": 88.5,
+   "coxa": 57.0,
+   "panturrilha": 32.5,
+   "braco": 28.5,
+   "bracoContr": 33,
+   "antebraco": 23,
+   "punho": 14.3
+  },
+  "diameters": {
+   "wrist": 14.3,
+   "knee": 8
+  },
+  "skinfolds": {
+   "triceps": 16,
+   "subscapular": 13,
+   "axillary": 11,
+   "pectoral": 6,
+   "abdominal": 23,
+   "suprailiac": 16,
+   "thigh": 21
+  },
+  "restingHR": 65,
+  "systolicBP": 120,
+  "diastolicBP": 80,
+  "bloodGlucose": 95,
+  "totalCholesterol": 180,
+  "activityLevel": "sedentary",
+  "rmBench": 60,
+  "rmSquat": 80,
+  "goal": "fat_loss",
+  "bmi": 23.529187623837824,
+  "bmiClass": {
+   "classification": "Peso Normal (Eutrofia)",
+   "className": "classification-normal",
+   "score": 5
+  },
+  "whr": 0.7076923076923077,
+  "whrClass": {
+   "classification": "Baixo Risco",
+   "className": "classification-normal",
+   "score": 5
+  },
+  "bodyFat": 21.428571428571388,
+  "bmr": 1404,
+  "vo2max": 40.886307692307696,
+  "tdee": 1685,
+  "id": 1787434356483.0,
+  "timestamp": "2026-08-22T21:32:36.483Z",
+  "date": "Aug 22, 2026, 06:32 PM"
+ }
+];
+const log = (m, c) => { const l = document.getElementById('log');
+  l.innerHTML += '<br>' + (c ? '<span class="' + c + '">' + m + '</span>' : m); };
+async function restore() {
+  const btn = document.getElementById('btn'); btn.disabled = true;
+  try {
+    const db = new zango.Db('HealthFitnessDB', 1, { sessions: ['id','timestamp','date'] });
+    const col = db.collection('sessions');
+    const existing = await col.find({}).toArray();
+    log('Existentes no banco 8443: ' + existing.length);
+    let added = 0, skipped = 0;
+    for (const s of SESSIONS) {
+      const dup = existing.some(e => e.id === s.id || (e.timestamp && e.timestamp === s.timestamp));
+      if (dup) { skipped++; continue; }
+      await col.insert(Object.assign({}, s));
+      added++; log('+ inserida: ' + s.date, 'ok');
+    }
+    const total = (await col.find({}).toArray()).length;
+    log('---', 'ok');
+    log('Inseridas: ' + added + ' | Ignoradas (dup): ' + skipped, 'ok');
+    log('Total agora no banco: ' + total + ' sessoes', 'ok');
+    log('Abra <a href="/" style="color:#fff"><b>/</b></a> e va em History & Progress.', 'ok');
+  } catch (e) { log('ERRO: ' + e.message, 'err'); }
+}
+</script>
+</body>
+</html>
