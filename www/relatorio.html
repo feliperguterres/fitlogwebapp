@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação Corporal - Relatório</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #2a2a2a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 10;
+  }
+  .toolbar button, .toolbar select, .toolbar label {
+    background: #f5efe9;
+    color: #3a3232;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toolbar button:hover { background: #e8ddd4; }
+  .toolbar button.primary { background: #c48b8b; color: #fff; }
+  .toolbar button.primary:hover { background: #b07878; }
+  .toolbar input[type=file] { display: none; }
+
+  #report {
+    width: 900px;
+    min-height: 800px;
+    background: #f7f2ee;
+    position: relative;
+    padding: 42px 48px 36px;
+    color: #3d3535;
+    box-shadow: 0 8px 40px rgba(0,0,0,.4);
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .title-block h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: 6px;
+    color: #4a4040;
+    line-height: 1.1;
+  }
+  .title-block h1 span {
+    display: block;
+    color: #c48b8b;
+    letter-spacing: 10px;
+    font-size: 36px;
+    margin-top: 4px;
+  }
+  .title-divider {
+    width: 1px;
+    height: 70px;
+    background: #c4b5a8;
+    margin-left: 18px;
+    flex-shrink: 0;
+  }
+  .title-row { display: flex; align-items: center; }
+
+  .photo-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #e5ddd5;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,.12);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo-circle .no-photo {
+    color: #b0a59a;
+    font-size: 40px;
+  }
+
+  .grid-top {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1.1fr;
+    gap: 24px;
+    margin-bottom: 28px;
+    align-items: start;
+  }
+
+  .section-label {
+    background: #ebe3db;
+    color: #6a5c5c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-align: center;
+    padding: 10px 8px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+
+  .data-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-left: 4px;
+  }
+  .data-row .icon {
+    width: 42px;
+    height: 42px;
+    border: 1.5px solid #c4b5a8;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8a7a70;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .data-row .label {
+    font-size: 14px;
+    color: #6a5c5c;
+    flex: 1;
+    border-right: 1px solid #d5cbc2;
+    padding-right: 12px;
+  }
+  .data-row .value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #3d3535;
+    min-width: 52px;
+    text-align: right;
+  }
+
+  .composition {
+    text-align: center;
+    position: relative;
+  }
+  .donut-wrap {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+  }
+  .donut-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .fat-pct {
+    font-size: 28px;
+    font-weight: 800;
+    color: #c48b8b;
+    line-height: 1;
+  }
+  .fat-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #c48b8b;
+    margin-top: 4px;
+  }
+  .fat-arrow { color: #c48b8b; font-size: 12px; margin-top: 2px; }
+
+  .lean-box {
+    position: absolute;
+    right: -8px;
+    top: 55%;
+    text-align: left;
+    line-height: 1.2;
+  }
+  .lean-pct {
+    font-size: 26px;
+    font-weight: 800;
+    color: #b89878;
+  }
+  .lean-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #8a7a6a;
+  }
+  .lean-kg {
+    font-size: 13px;
+    font-weight: 700;
+    color: #6a5c50;
+    margin-top: 2px;
+  }
+
+  .body-illus {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .body-illus svg { width: 100%; max-width: 220px; height: auto; }
+
+  .grid-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .measure-list { list-style: none; padding-left: 8px; }
+  .measure-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 0;
+    font-size: 15px;
+    position: relative;
+  }
+  .measure-list li::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #c48b8b;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .measure-list li::after {
+    content: '';
+    position: absolute;
+    left: 3.5px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #e0d5cc;
+    z-index: 0;
+  }
+  .measure-list li:first-child::after { top: 50%; }
+  .measure-list li:last-child::after { bottom: 50%; }
+  .measure-list .m-label { color: #6a5c5c; flex: 1; }
+  .measure-list .m-value { font-weight: 700; color: #3d3535; min-width: 48px; text-align: right; }
+
+  .section-title-inline {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: #6a5c5c;
+    font-weight: 600;
+  }
+  .section-title-inline small {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #9a8a80;
+    font-weight: 600;
+    margin-left: 6px;
+  }
+
+  .patient-name {
+    text-align: center;
+    margin-top: 24px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #8a7a70;
+    text-transform: uppercase;
+  }
+  .patient-name strong { color: #4a4040; letter-spacing: 2px; }
+
+  .footer-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    font-size: 11px;
+    color: #a09080;
+    letter-spacing: 1px;
+  }
+
+  #status {
+    color: #ccc;
+    font-size: 13px;
+    margin-top: 12px;
+    max-width: 900px;
+    text-align: center;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar, #status { display: none !important; }
+    #report { box-shadow: none; width: 100%; min-height: auto; }
+    @page { size: A4 landscape; margin: 8mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <select id="sessionSelect" onchange="loadSelected()"></select>
+  <label class="btn">📷 Foto <input type="file" accept="image/*" onchange="onPhoto(event)"></label>
+  <button class="primary" onclick="exportJPG()">⬇ Baixar JPG</button>
+  <button onclick="exportPDF()">⬇ Baixar PDF</button>
+  <button onclick="window.print()">🖨 Imprimir</button>
+</div>
+
+<div id="report">
+  <div class="header">
+    <div class="title-block">
+      <div class="title-row">
+        <h1>AVALIAÇÃO<span>CORPORAL</span></h1>
+        <div class="title-divider"></div>
+      </div>
+    </div>
+    <div class="photo-circle" id="photoCircle">
+      <i class="fas fa-user no-photo"></i>
+    </div>
+  </div>
+
+  <div class="grid-top">
+    <div>
+      <div class="section-label">Dados Gerais</div>
+      <div class="data-row">
+        <div class="icon"><i class="fas fa-child"></i></div>
+        <div class="label">Estatura (m)</div>
+        <div class="value" id="vHeight">—</div>
+      </div>
+      <div class="data-row">
+        <div class="icon"><i class="fas fa-weight-hanging"></i></div>
+        <div class="label">Peso (kg)</div>
+        <div class="value" id="vWeight">—</div>
+      </div>
+      <div class="data-row">
+        <div class="icon"><i class="fas fa-calculator"></i></div>
+        <div class="label">IMC</div>
+        <div class="value" id="vBmi">—</div>
+      </div>
+    </div>
+
+    <div class="composition">
+      <div class="section-label">Composição Corporal</div>
+      <div class="donut-wrap">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#cfc0b0" stroke-width="22" id="donutLean"/>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#c48b8b" stroke-width="22" id="donutFat"
+                  stroke-dasharray="0 289" stroke-linecap="butt"/>
+        </svg>
+        <div class="donut-center">
+          <div class="fat-pct" id="vFatPct">—</div>
+          <div class="fat-label">% GORDURA</div>
+          <div class="fat-arrow">↓</div>
+        </div>
+        <div class="lean-box">
+          <div class="lean-pct" id="vLeanPct">—</div>
+          <div class="lean-label">MASSA MAGRA</div>
+          <div class="lean-kg" id="vLeanKg">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="body-illus">
+      <!-- Silhueta corporal com marcas de medição -->
+      <svg viewBox="0 0 200 460" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#c9b8a8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <!-- cabeça -->
+          <ellipse cx="100" cy="38" rx="22" ry="26" fill="#f0e8e0"/>
+          <!-- pescoço -->
+          <path d="M88 62 Q90 72 86 78 L114 78 Q110 72 112 62" fill="#f0e8e0"/>
+          <!-- ombros / tronco -->
+          <path d="M86 78 Q60 84 48 110 Q40 130 44 160 Q48 190 56 220 Q60 240 62 260
+                   L138 260 Q140 240 144 220 Q152 190 156 160 Q160 130 152 110 Q140 84 114 78"
+                fill="#f0e8e0"/>
+          <!-- braço esquerdo -->
+          <path d="M48 110 Q30 140 28 180 Q26 210 32 240 Q36 260 40 275" fill="#f0e8e0"/>
+          <!-- braço direito -->
+          <path d="M152 110 Q170 140 172 180 Q174 210 168 240 Q164 260 160 275" fill="#f0e8e0"/>
+          <!-- quadris -->
+          <path d="M62 260 Q50 290 52 320 Q54 350 60 380" fill="#f0e8e0"/>
+          <path d="M138 260 Q150 290 148 320 Q146 350 140 380" fill="#f0e8e0"/>
+          <!-- pernas -->
+          <path d="M60 380 Q58 420 62 455 L88 455 Q90 420 88 390 Q95 370 100 360
+                   Q105 370 112 390 Q110 420 112 455 L138 455 Q142 420 140 380" fill="#f0e8e0"/>
+          <!-- top (sutiã) -->
+          <path d="M70 100 Q100 130 130 100 Q145 120 140 150 Q100 170 60 150 Q55 120 70 100"
+                fill="#e8ddd0" stroke="#c4b5a8"/>
+          <!-- bottom -->
+          <path d="M58 240 Q100 255 142 240 Q148 270 138 295 Q100 310 62 295 Q52 270 58 240"
+                fill="#e8ddd0" stroke="#c4b5a8"/>
+        </g>
+        <!-- linhas tracejadas de medição -->
+        <g stroke="#a09080" stroke-width="1" stroke-dasharray="4 3" fill="none">
+          <line x1="20" y1="115" x2="180" y2="115"/>
+          <line x1="20" y1="155" x2="180" y2="155"/>
+          <line x1="20" y1="200" x2="180" y2="200"/>
+          <line x1="20" y1="250" x2="180" y2="250"/>
+          <line x1="20" y1="290" x2="180" y2="290"/>
+          <line x1="30" y1="340" x2="170" y2="340"/>
+          <line x1="55" y1="400" x2="145" y2="400"/>
+        </g>
+        <g fill="#a09080">
+          <circle cx="20" cy="115" r="2.5"/><circle cx="180" cy="115" r="2.5"/>
+          <circle cx="20" cy="155" r="2.5"/><circle cx="180" cy="155" r="2.5"/>
+          <circle cx="20" cy="200" r="2.5"/><circle cx="180" cy="200" r="2.5"/>
+          <circle cx="20" cy="250" r="2.5"/><circle cx="180" cy="250" r="2.5"/>
+          <circle cx="20" cy="290" r="2.5"/><circle cx="180" cy="290" r="2.5"/>
+          <circle cx="30" cy="340" r="2.5"/><circle cx="170" cy="340" r="2.5"/>
+          <circle cx="55" cy="400" r="2.5"/><circle cx="145" cy="400" r="2.5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="grid-bottom">
+    <div>
+      <div class="section-label" style="text-align:left; letter-spacing:3px;">
+        <span class="section-title-inline">CIRCUNFERÊNCIAS <small>(cm)</small></span>
+      </div>
+      <ul class="measure-list" id="circList"></ul>
+    </div>
+    <div>
+      <div class="section-label" style="text-align:left; letter-spacing:3px;">
+        <span class="section-title-inline">DOBRAS CUTÂNEAS <small>(mm)</small></span>
+      </div>
+      <ul class="measure-list" id="foldList"></ul>
+    </div>
+  </div>
+
+  <div class="patient-name" id="patientName"></div>
+  <div class="footer-meta">
+    <span id="metaDate"></span>
+    <span>FITLOG · AVALIAÇÃO ANTROPOMÉTRICA</span>
+  </div>
+</div>
+
+<div id="status">Carregando sessões…</div>
+
+<script src="js/zangodb.min.js"></script>
+<script src="js/html2canvas.min.js"></script>
+<script src="js/jspdf.umd.min.js"></script>
+<script>
+const CIRC = [
+  ['cintura', 'Cintura'],
+  ['quadril', 'Quadril'],
+  ['abdomen', 'Abdomen'],
+  ['torax', 'Tórax'],
+  ['coxa', 'Coxa'],
+  ['panturrilha', 'Panturrilha'],
+  ['braco', 'Braço'],
+  ['bracoContr', 'Braço Contr.'],
+  ['antebraco', 'Antebraço'],
+  ['punho', 'Punho']
+];
+const FOLDS = [
+  ['triceps', 'Tríceps'],
+  ['subscapular', 'Subescapular'],
+  ['axillary', 'Axilar Média'],
+  ['suprailiac', 'Suprailíaca'],
+  ['pectoral', 'Peitoral'],
+  ['abdominal', 'Abdômen'],
+  ['thigh', 'Coxa']
+];
+
+let allSessions = [];
+let current = null;
+
+function fmt(n, d = 1) {
+  if (n == null || isNaN(n)) return '—';
+  return Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+
+function brNum(n, d = 1) {
+  if (n == null || isNaN(n)) return null;
+  return Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+
+async function init() {
+  try {
+    const db = new zango.Db('HealthFitnessDB', 1, { sessions: ['id','timestamp','date'] });
+    allSessions = await db.collection('sessions').find({}).toArray();
+  } catch (e) {
+    allSessions = JSON.parse(localStorage.getItem('healthSessions') || '[]');
+  }
+  allSessions.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+  const sel = document.getElementById('sessionSelect');
+  sel.innerHTML = allSessions.map((s, i) =>
+    `<option value="${i}">${(s.personName || 'Sem nome')} — ${s.date || s.timestamp || i}</option>`
+  ).join('');
+
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  if (id != null) {
+    const idx = allSessions.findIndex(s => String(s.id) === String(id));
+    if (idx >= 0) sel.value = idx;
+  }
+  loadSelected();
+}
+
+function loadSelected() {
+  const idx = parseInt(document.getElementById('sessionSelect').value, 10);
+  current = allSessions[idx];
+  if (!current) {
+    document.getElementById('status').textContent = 'Nenhuma sessão encontrada. Salve uma avaliação primeiro.';
+    return;
+  }
+  render(current);
+  document.getElementById('status').textContent =
+    `Sessão de ${current.personName || '—'} carregada. Use os botões para exportar JPG/PDF.`;
+}
+
+function render(s) {
+  const heightM = s.height ? s.height / 100 : null;
+  document.getElementById('vHeight').textContent = brNum(heightM, 2) ?? '—';
+  document.getElementById('vWeight').textContent = brNum(s.weight, 2) ?? '—';
+  document.getElementById('vBmi').textContent = brNum(s.bmi, 1) ?? '—';
+
+  const fat = Math.max(0, Math.min(100, s.bodyFat || 0));
+  const lean = 100 - fat;
+  const leanKg = s.weight ? s.weight * (lean / 100) : null;
+
+  document.getElementById('vFatPct').textContent = brNum(fat, 2) + '%';
+  document.getElementById('vLeanPct').textContent = brNum(lean, 2) + '%';
+  document.getElementById('vLeanKg').textContent = leanKg != null ? brNum(leanKg, 1) + ' kg' : '—';
+
+  const C = 2 * Math.PI * 46;
+  const fatLen = (fat / 100) * C;
+  const donutFat = document.getElementById('donutFat');
+  donutFat.setAttribute('stroke-dasharray', `${fatLen} ${C - fatLen}`);
+  document.getElementById('donutLean').setAttribute('stroke-dasharray', `0 ${C}`);
+
+  const m = s.measurements || {};
+  document.getElementById('circList').innerHTML = CIRC.map(([k, label]) => {
+    let v = m[k];
+    if (v == null && k === 'cintura') v = s.waist;
+    if (v == null && k === 'quadril') v = s.hip;
+    return `<li><span class="m-label">${label}</span><span class="m-value">${brNum(v, 1) ?? '—'}</span></li>`;
+  }).join('');
+
+  const f = s.skinfolds || {};
+  document.getElementById('foldList').innerHTML = FOLDS.map(([k, label]) =>
+    `<li><span class="m-label">${label}</span><span class="m-value">${brNum(f[k], 0) ?? '—'}</span></li>`
+  ).join('');
+
+  document.getElementById('patientName').innerHTML =
+    s.personName ? `<strong>${escapeHtml(s.personName)}</strong>` : '';
+  document.getElementById('metaDate').textContent = s.date || (s.timestamp ? new Date(s.timestamp).toLocaleString('pt-BR') : '');
+
+  const photo = localStorage.getItem('fitlog_photo_' + (s.personName || '').trim().toLowerCase());
+  setPhoto(photo);
+}
+
+function escapeHtml(t) {
+  return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function setPhoto(dataUrl) {
+  const el = document.getElementById('photoCircle');
+  if (dataUrl) {
+    el.innerHTML = `<img src="${dataUrl}" alt="">`;
+  } else {
+    el.innerHTML = `<i class="fas fa-user no-photo"></i>`;
+  }
+}
+
+function onPhoto(ev) {
+  const file = ev.target.files[0];
+  if (!file || !current) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    localStorage.setItem('fitlog_photo_' + (current.personName || '').trim().toLowerCase(), reader.result);
+    setPhoto(reader.result);
+  };
+  reader.readAsDataURL(file);
+}
+
+async function exportJPG() {
+  const status = document.getElementById('status');
+  status.textContent = 'Gerando JPG…';
+  try {
+    const report = document.getElementById('report');
+    const canvas = await html2canvas(report, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#f7f2ee',
+      width: report.scrollWidth,
+      height: report.scrollHeight
+    });
+    const name = (current?.personName || 'avaliacao').replace(/\s+/g, '_');
+    const a = document.createElement('a');
+    a.download = `avaliacao_${name}.jpg`;
+    a.href = canvas.toDataURL('image/jpeg', 0.92);
+    a.click();
+    status.textContent = 'JPG baixado com sucesso.';
+  } catch (e) {
+    console.error(e);
+    status.textContent = 'Erro ao gerar JPG: ' + e.message;
+  }
+}
+
+async function exportPDF() {
+  const status = document.getElementById('status');
+  status.textContent = 'Gerando PDF…';
+  try {
+    const report = document.getElementById('report');
+    const canvas = await html2canvas(report, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#f7f2ee',
+      width: report.scrollWidth,
+      height: report.scrollHeight
+    });
+    const img = canvas.toDataURL('image/jpeg', 0.92);
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+    const pageW = 297, pageH = 210, margin = 6;
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+    const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+    const w = canvas.width * ratio;
+    const h = canvas.height * ratio;
+    pdf.addImage(img, 'JPEG', (pageW - w) / 2, (pageH - h) / 2, w, h);
+    const name = (current?.personName || 'avaliacao').replace(/\s+/g, '_');
+    pdf.save(`avaliacao_${name}.pdf`);
+    status.textContent = 'PDF baixado com sucesso.';
+  } catch (e) {
+    console.error(e);
+    status.textContent = 'Erro ao gerar PDF: ' + e.message;
+  }
+}
+
+init();
+</script>
+</body>
+</html>
